@@ -29,17 +29,3 @@ class PostGetSerializer(serializers.ModelSerializer):
             prefix = API_URL
             return f"{prefix}{obj.image.url}"
         return None
-
-
-class LatestPostSerializer(serializers.ModelSerializer):
-    category = serializers.CharField(source='category.name', read_only=True)
-    image = serializers.SerializerMethodField()
-    class Meta:
-        model = Post
-        fields = ('id', 'title', 'description', 'image', 'category')
-
-    def get_image(self, obj):
-        if obj.image:
-            prefix = API_URL
-            return f"{prefix}{obj.image.url}"
-        return None
